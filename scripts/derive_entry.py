@@ -37,7 +37,8 @@ def main() -> None:
 
     manifest = pathlib.Path(a.plugin_dir) / "prova.toml"
     data = tomllib.loads(manifest.read_text()) if manifest.is_file() else {}
-    plugin = data.get("plugin", {})
+    # `[package]` is the manifest table's name; `[plugin]` is its retired spelling, still read.
+    plugin = data.get("package") or data.get("plugin") or {}
 
     repo = a.repo.removesuffix(".git").rstrip("/")
     name = plugin.get("name") or repo.rsplit("/", 1)[-1].removeprefix("prova-")

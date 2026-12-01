@@ -59,14 +59,14 @@ jobs:
             is_plugin=no
             is_archetype=no
             if gh api "repos/prova-rs/$name/contents/prova.toml?ref=$tag" \
-                 --jq .content 2>/dev/null | base64 -d | grep -q '^\[plugin\]'; then
+                 --jq .content 2>/dev/null | base64 -d | grep -qE '^\[(package|plugin)\]'; then
               is_plugin=yes
             fi
             if gh api "repos/prova-rs/$name/contents/archetype.yaml?ref=$tag" >/dev/null 2>&1; then
               is_archetype=yes
             fi
             if [ "$is_plugin" = no ] && [ "$is_archetype" = no ]; then
-              echo "skip $name: neither a [plugin] manifest nor an archetype.yaml at $tag"
+              echo "skip $name: neither a [package] manifest nor an archetype.yaml at $tag"
               continue
             fi
 
