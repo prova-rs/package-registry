@@ -82,7 +82,8 @@ jobs:
           derived=""
 
           # A repo declares what it is; register whichever markers are present. Both is legal.
-          if grep -q '^\[plugin\]' checkout/prova.toml 2>/dev/null; then
+          # `[package]` is the manifest table's name; `[plugin]` is its retired spelling, still read.
+          if grep -qE '^\[(package|plugin)\]' checkout/prova.toml 2>/dev/null; then
             out="$(python3 scripts/derive_entry.py \
               --plugin-dir checkout \
               --repo "$URL" \
@@ -115,7 +116,7 @@ jobs:
           fi
 
           if [ -z "${derived// /}" ]; then
-            echo "::error::$URL@$REF is neither a plugin (no [plugin] manifest) nor an archetype (no archetype.yaml)"
+            echo "::error::$URL@$REF is neither a package (no [package] manifest) nor an archetype (no archetype.yaml)"
             exit 1
           fi
           echo "entries=${derived# }" >> "$GITHUB_OUTPUT"
