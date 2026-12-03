@@ -3,7 +3,7 @@
 # Idempotent — re-dispatching an unchanged registration produces no commit.
 #
 # Handles both namespaces from one dispatch, because the caller should not have to know which it is:
-# a `[plugin]` manifest yields registry/<name>.toml, an archetype.yaml declaring `prova.init_key`
+# a `[package]` manifest (or a pre-0.30 `[plugin]` one) yields registry/<name>.toml, an archetype.yaml declaring `prova.init_key`
 # yields archetypes/<key>.toml, and a repo that is both yields both. A repo that is neither fails the
 # run — an explicit register of something unregistrable is a mistake worth surfacing, unlike the
 # reconcile loop's sweep where a skip is the normal case.
@@ -32,11 +32,22 @@ concurrency:
 
 permissions:
   contents: write
+  # Only to re-arm the reconcile schedule, below.
+  actions: write
 
 jobs:
   register:
     runs-on: ubuntu-latest
     steps:
+      # GitHub turns a scheduled workflow off after 60 days without a commit to the repo, and an
+      # unchanged registration commits nothing. That is how reconcile went quiet from 2026-10-13 to
+      # 2026-12-03, leaving an archived package listed. Every registration re-arms it, so the loop
+      # stays on for as long as packages keep releasing. Enabling an enabled workflow is a no-op.
+      - name: Keep the reconcile schedule on
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable reconcile.yml --repo "$GITHUB_REPOSITORY"
+
       - name: Normalize repo input
         id: norm
         env:
@@ -82,7 +93,7 @@ jobs:
           derived=""
 
           # A repo declares what it is; register whichever markers are present. Both is legal.
-          if grep -q '^\[plugin\]' checkout/prova.toml 2>/dev/null; then
+          if grep -qE '^\[(package|plugin)\]' checkout/prova.toml 2>/dev/null; then
             out="$(python3 scripts/derive_entry.py \
               --plugin-dir checkout \
               --repo "$URL" \
@@ -115,7 +126,7 @@ jobs:
           fi
 
           if [ -z "${derived// /}" ]; then
-            echo "::error::$URL@$REF is neither a plugin (no [plugin] manifest) nor an archetype (no archetype.yaml)"
+            echo "::error::$URL@$REF is neither a package (no [package] manifest) nor an archetype (no archetype.yaml)"
             exit 1
           fi
           echo "entries=${derived# }" >> "$GITHUB_OUTPUT"

@@ -2,7 +2,8 @@
 """Derive a registry entry from a plugin checkout — the single source of derivation logic.
 
 A registry entry is a PROJECTION of the plugin's own manifest (prova's docs/design/registry.md):
-name, description, capabilities, and topologies come from the plugin's `[plugin]` section; the
+name, description, capabilities, and topologies come from the package's `[package]` section (or
+`[plugin]`, its name before prova 0.30, for packages released before the rename); the
 recommended pin (`latest`) is the released ref being registered. Entries are never hand-edited —
 re-run registration and the projection is rebuilt. Idempotent by construction: the same inputs
 produce the same bytes, so a re-register with nothing new commits nothing.
@@ -30,21 +31,30 @@ def main() -> None:
     p.add_argument(
         "--description-fallback",
         default="",
-        help="used when the manifest carries no [plugin] description (e.g. the GitHub repo description)",
+        help="used when the manifest carries no [package] description (e.g. the GitHub repo description)",
     )
     p.add_argument("--out-dir", required=True, help="the registry/ directory to write into")
     a = p.parse_args()
 
     manifest = pathlib.Path(a.plugin_dir) / "prova.toml"
     data = tomllib.loads(manifest.read_text()) if manifest.is_file() else {}
-    plugin = data.get("plugin", {})
+    # `[package]` is the section's name from prova 0.30; `[plugin]` is what earlier releases declare.
+    # A manifest declaring neither is not a package, and exit 2 says so, as derive_archetype_entry.py
+    # does for an archetype without a key: an explicit register treats it as a mistake.
+    if "package" in data:
+        plugin = data["package"]
+    elif "plugin" in data:
+        plugin = data["plugin"]
+    else:
+        print(f"error: {manifest} declares neither [package] nor [plugin]", file=sys.stderr)
+        sys.exit(2)
 
     repo = a.repo.removesuffix(".git").rstrip("/")
     name = plugin.get("name") or repo.rsplit("/", 1)[-1].removeprefix("prova-")
     description = plugin.get("description") or a.description_fallback
     if not description:
         sys.exit(
-            f"error: no description — neither [plugin] description in {manifest} "
+            f"error: no description — neither a [package] description in {manifest} "
             "nor --description-fallback was given"
         )
 
