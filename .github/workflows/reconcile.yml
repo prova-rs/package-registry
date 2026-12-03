@@ -32,7 +32,7 @@ jobs:
   reconcile:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       # derive_archetype_entry.py reads archetype.yaml. Installed explicitly rather than relying on the
       # runner image shipping PyYAML, so a runner-image change cannot silently stop archetypes

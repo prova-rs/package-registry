@@ -10,7 +10,7 @@ jobs:
   proofs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: prova-rs/run-action@v1
         with:
           # The self-proofs drive `prova plugins` (v0.11.0) and read entries with `toml.decode`,

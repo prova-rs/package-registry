@@ -47,10 +47,10 @@ jobs:
           echo "slug=$slug" >> "$GITHUB_OUTPUT"
           echo "url=https://github.com/$slug" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Check out the repo at ref
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: ${{ steps.norm.outputs.slug }}
           ref: ${{ inputs.ref || github.event.client_payload.ref }}
