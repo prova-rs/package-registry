@@ -1,0 +1,11 @@
+# registry/kitchen.toml — derived from https://github.com/prova-rs/reference-kitchen-sink@v1.0; do not hand-edit (re-register instead)
+schema       = 1
+name         = "kitchen"
+repo         = "https://github.com/prova-rs/reference-kitchen-sink"
+description  = "Reference topologies for Prova — the kitchen sink, proven against real daemons"
+capabilities = ["kitchen"]
+latest       = "v1.0"
+
+namespaces = ["kitchen"]
+topologies = ["orders"]
+requires   = ["docker"]
