@@ -1,7 +1,7 @@
-# archetypes/project.toml — derived from https://github.com/prova-rs/prova-init-project-archetype@v2.1; do not hand-edit (re-register instead)
+# archetypes/project.toml — derived from https://github.com/prova-rs/prova-init-project-archetype@v2.2; do not hand-edit (re-register instead)
 schema      = 1
 name        = "project"
 repo        = "https://github.com/prova-rs/prova-init-project-archetype"
 description = "A prova package — the .prova/ nook (manifest, shared lib package) plus a starter proof suite"
-latest      = "v2.1"
+latest      = "v2.2"
 in_package  = "deny"
