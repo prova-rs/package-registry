@@ -1,5 +1,5 @@
 [requires]
-prova = ">= 0.16"
+prova = ">= 0.30"
 
 # The prova-rs package registry proves itself: the suite in proofs/ holds every entry to the
 # bar the consumer expects (see proofs/registry_test.lua). Run with a released prova binary
