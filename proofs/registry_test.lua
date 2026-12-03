@@ -145,7 +145,10 @@ prova.test("this registry serves the org's own archetypes",
     keys[(f:match("archetypes/(.+)%.toml") or f:match("([^/]+)%.toml"))] = true
   end
   t:expect(keys["project"] == true, "project must be discoverable here"):is_true()
-  t:expect(keys["plugin"] == true, "plugin must be discoverable here"):is_true()
+  t:expect(keys["package"] == true, "package must be discoverable here"):is_true()
+  -- `plugin` was the package archetype's key before prova 0.30. Its entry froze at v1.2 when the repo
+  -- was renamed, so it served a stale archetype; `package` replaces it.
+  t:expect(keys["plugin"] == nil, "the retired plugin alias must not come back"):is_true()
 end)
 
 prova.test("info serves full detail for a spot-checked entry", function(t)
