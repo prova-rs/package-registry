@@ -1,0 +1,7 @@
+# archetypes/go-project.toml — derived from https://github.com/prova-rs/prova-init-go-project-archetype@v1.0; do not hand-edit (re-register instead)
+schema      = 1
+name        = "go-project"
+repo        = "https://github.com/prova-rs/prova-init-go-project-archetype"
+description = "Retrofit a Go project with a quality surface driven through prova — gotestsum unit tests adopted case by case, the golangci-lint gate, a CI profile and a starter spec; promptless, layout-agnostic (one module or a go.work workspace), safe over existing files"
+latest      = "v1.0"
+in_package  = "deny"
