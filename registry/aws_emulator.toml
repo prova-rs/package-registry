@@ -1,0 +1,11 @@
+# registry/aws_emulator.toml — derived from https://github.com/prova-rs/prova-aws-emulator@v1.0; do not hand-edit (re-register instead)
+schema       = 1
+name         = "aws_emulator"
+repo         = "https://github.com/prova-rs/prova-aws-emulator"
+description  = "AWS Emulator as a topology — a local, account-free stand-in for the AWS APIs"
+capabilities = ["aws_emulator"]
+latest       = "v1.0"
+
+namespaces = ["aws_emulator"]
+topologies = ["emulator"]
+requires   = ["curl", "docker"]
