@@ -1,0 +1,11 @@
+# registry/kubernetes.toml — derived from https://github.com/prova-rs/prova-kubernetes@v1.0; do not hand-edit (re-register instead)
+schema       = 1
+name         = "kubernetes"
+repo         = "https://github.com/prova-rs/prova-kubernetes"
+description  = "Kubernetes helpers for Prova that need no cluster: helm template, decoded"
+capabilities = ["kubernetes"]
+latest       = "v1.0"
+
+namespaces = ["kubernetes"]
+topologies = []
+requires   = []
