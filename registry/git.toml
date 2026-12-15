@@ -1,0 +1,11 @@
+# registry/git.toml — derived from https://github.com/prova-rs/prova-git@v1.0; do not hand-edit (re-register instead)
+schema       = 1
+name         = "git"
+repo         = "https://github.com/prova-rs/prova-git"
+description  = "The local git state of the commit under test — commit, branch, upstream, changes — from one git status"
+capabilities = ["git"]
+latest       = "v1.0"
+
+namespaces = ["git"]
+topologies = []
+requires   = []
