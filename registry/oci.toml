@@ -1,0 +1,11 @@
+# registry/oci.toml — derived from https://github.com/prova-rs/prova-oci@v1.0; do not hand-edit (re-register instead)
+schema       = 1
+name         = "oci"
+repo         = "https://github.com/prova-rs/prova-oci"
+description  = "OCI registries — is an image or artifact published, wait until it is, plain HTTP"
+capabilities = ["oci"]
+latest       = "v1.0"
+
+namespaces = ["oci"]
+topologies = []
+requires   = []
