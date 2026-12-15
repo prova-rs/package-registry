@@ -1,0 +1,11 @@
+# registry/jwt.toml — derived from https://github.com/prova-rs/prova-jwt@v1.0; do not hand-edit (re-register instead)
+schema       = 1
+name         = "jwt"
+repo         = "https://github.com/prova-rs/prova-jwt"
+description  = "JWTs — verify any token from any issuer, assert its claims, never leak it"
+capabilities = ["jwt"]
+latest       = "v1.0"
+
+namespaces = ["jwt"]
+topologies = []
+requires   = []
