@@ -1,10 +1,10 @@
-# registry/ec2.toml — derived from https://github.com/prova-rs/prova-ec2@v1.2; do not hand-edit (re-register instead)
+# registry/ec2.toml — derived from https://github.com/prova-rs/prova-ec2@v1.3; do not hand-edit (re-register instead)
 schema       = 1
 name         = "ec2"
 repo         = "https://github.com/prova-rs/prova-ec2"
 description  = "Disposable EC2 instances: launch, ready over ssh, terminate, and nothing left behind"
 capabilities = ["ec2"]
-latest       = "v1.2"
+latest       = "v1.3"
 
 namespaces = ["ec2"]
 topologies = ["instance"]
