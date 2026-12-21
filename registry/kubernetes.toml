@@ -1,10 +1,10 @@
-# registry/kubernetes.toml — derived from https://github.com/prova-rs/prova-kubernetes@v1.2; do not hand-edit (re-register instead)
+# registry/kubernetes.toml — derived from https://github.com/prova-rs/prova-kubernetes@v1.3; do not hand-edit (re-register instead)
 schema       = 1
 name         = "kubernetes"
 repo         = "https://github.com/prova-rs/prova-kubernetes"
 description  = "Kubernetes for Prova: render charts with no cluster, and mint guarded ServiceAccount tokens from a live one"
 capabilities = ["kubernetes"]
-latest       = "v1.2"
+latest       = "v1.3"
 
 namespaces = ["kubernetes"]
 topologies = []
